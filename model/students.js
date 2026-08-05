@@ -24,7 +24,6 @@ export async function getStuByNumber(data){
 try{
 const query='SELECT * FROM Students WHERE student_no=?'
 const stu=await dbGET(query,data)
-console.log(stu.name)
 return stu
 } catch(err){
     console.log("Not Found")

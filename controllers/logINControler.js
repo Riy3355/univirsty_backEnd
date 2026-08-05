@@ -1,6 +1,7 @@
 
 import { fileURLToPath } from 'url';
 import { getStuByNumber } from "../model/students.js";
+import { getProfByNumber } from '../model/professors.js';
 import { setToken } from "../model/logIn.js";
 import { showIfo } from "./studentControler.js";
 import bcrypt from 'bcrypt'
@@ -50,22 +51,21 @@ console.log(err)
 
 async function checkData(req,type){
 try{
- if(type==='student'){
-    const name=req.body.name
-   
-    const password=req.body.password
-    const no=req.body.no
+
+    const{name,no,password}=req.body
+    console.log(name,no,password)
     if(!no||!name||!password)return false;
+    let data={}
+    if(type==='student'){
+data= await getStuByNumber(no)
+    }else if(type==='prof'){
+         data=await getProfByNumber(no)
+    }
     
-    const data= await getStuByNumber(no)
-     console.log(name,data.name)
+   
  if(name!==data.name)return false;
-
  const comperPassword=await bcrypt.compare(password,data.password) 
-
  if(!comperPassword)return false
- 
-}
 
 return true     
 }catch(err){

@@ -1,0 +1,19 @@
+import bcrypt from 'bcrypt'
+import { getStuByNumber } from '../model/students.js'
+const updatePsw= async(body,psw)=>{
+const{old,new_psw,confirm}=body
+const checkPassword=await bcrypt.compare(old,psw)
+if(!checkPassword)return {"massege":'the old PassWord is wrong!'}
+// input validetion
+if(new_psw.length>8||new_psw.length<3)return {"massege":"the new password isn`t correct!"}
+
+if(new_psw.trim()!==new_psw)return {"massege":"the new password should without any spaces"}
+
+if(new_psw===old)return {"massege":"the new and old Password are the same!"}
+
+if(new_psw!==confirm)return {"massege":"the new and confirm Password aren`t the same!"}
+
+   const encriptien=await bcrypt.hash(new_psw,10)
+
+   
+}
