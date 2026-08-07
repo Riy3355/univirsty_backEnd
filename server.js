@@ -23,7 +23,7 @@ checkAdmin()
 app.get('/',(req,res)=>{
     res.send("Hello in my server")
    res.setHeader()
-   
+  
 })
 
 

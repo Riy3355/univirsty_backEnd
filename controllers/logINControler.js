@@ -13,6 +13,7 @@ export const logIN=(type)=> async (req , res)=>{
 const check=await checkData(req,type)
 if(!check)return  res.status(400).send("Check your inputs!!");
 
+//JWT auth
 const access_token=jwt.sign(
     {role:type,
      name:req.body.name,
@@ -31,6 +32,7 @@ const refresh_token=jwt.sign(
     process.env.REFRESH_TOKEN_SECRET,
     {expiresIn:'7d'}
 )
+// INsert Token to DB
 await setToken(type,refresh_token,req.body.no)
 
 res.cookie('refresh_token',refresh_token,{
@@ -53,7 +55,6 @@ async function checkData(req,type){
 try{
 
     const{name,no,password}=req.body
-    console.log(name,no,password)
     if(!no||!name||!password)return false;
     let data={}
     if(type==='student'){
@@ -62,10 +63,10 @@ data= await getStuByNumber(no)
          data=await getProfByNumber(no)
     }
     
-   
  if(name!==data.name)return false;
  const comperPassword=await bcrypt.compare(password,data.password) 
  if(!comperPassword)return false
+
 
 return true     
 }catch(err){

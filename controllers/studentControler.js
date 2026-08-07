@@ -2,7 +2,7 @@
 import bcrypt from 'bcrypt'
 import { getStuByNumber,changePsw } from "../model/students.js"
 import {addCourses,deleteCourses,listOfCourses,checkIfExisting } from '../model/stdy.js'
-
+import { updatePsw } from '../Services/updatePassword.js'
 
 export async function showIfo(req,res){
  try{
@@ -25,26 +25,7 @@ export async function changePassword(req,res) {
    try{
      
 const data=await getStuByNumber(req.user.no)
-const{old,new_psw,confirm}=req.body
-//check the old psw
-
-const checkPassword=await bcrypt.compare(old,data.password)
-if(!checkPassword)return res.status(401).send("the old PassWord is wrong!")
-
-
-// input validetion
-if(new_psw.length>8||new_psw.length<3)return res.status(400).send("the new password isn`t correct!!")
-
-if(new_psw.trim()!==new_psw)return res.status(400).send("the new password should without any spaces")
-
-if(new_psw===old)return res.status(400).send("the new and old Password are the same!")
-
-if(new_psw!==confirm)return res.status(400).send("the new and confirm Password aren`t the same!")
-
-   const encriptien=await bcrypt.hash(new_psw,10)
-
-await changePsw(req.user.no,encriptien)
-
+await updatePsw('student',req.body,data.password,req.user.no)
 res.status(200).send("password is changet :)")
    }catch(err){
        console.log(err)
