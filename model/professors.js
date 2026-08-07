@@ -134,3 +134,11 @@ export async function deleteCourse(profNo,courseNo){
         return false
     }
 } 
+
+export async function printClass(stuNo,coursNo,profNo) {
+    const query=`SELECT name,title FROM Students,Courses`
+}
+
+export async function addMarks(stuNo,coursNo,profNo) {
+    
+}

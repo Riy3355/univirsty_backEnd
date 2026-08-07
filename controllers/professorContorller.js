@@ -67,6 +67,16 @@ const check=await deleteCourse(profNo,courseNo)
 if(!check)return res.status(400).send("the course isn`t exsisting!!")
      res.status(200).send("Successfully deleted.")  
     }catch(err){
+res.sendStatus(500);
+    }
+}
+
+export async function addMark(req,res) {
+    try{
+const {stuNo,courseNo}=req.body
+
+
+    }catch(err){
 
     }
 }

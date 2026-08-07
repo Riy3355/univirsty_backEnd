@@ -10,3 +10,5 @@ profRoute.put('/profile/password',verify,changePassword)
 profRoute.get('/courses',verify,showCourses)
 profRoute.post('/courses',verify,addCourse)
 profRoute.delete('/courses',verify,removeCourse)
+
+profRoute.post('/courses/class',verify)
